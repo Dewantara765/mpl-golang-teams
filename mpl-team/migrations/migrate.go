@@ -20,5 +20,6 @@ func main() {
 		&models.HeroDraft{},
 		&models.User{},
 		&models.Region{},
+		&models.HeroStatistic{},
 	)
 }

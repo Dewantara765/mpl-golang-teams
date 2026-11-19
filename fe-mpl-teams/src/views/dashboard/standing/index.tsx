@@ -116,7 +116,7 @@ export default function DashboardStandingIndex(){
                                 <td className="border border-gray-300 px-4 py-2">
                                     <div className="flex gap-2">
                                         <img src={`http://localhost:8080/${standing.team.logo}`} alt={standing.team.name} 
-                                            className="w-10 object-cover"/>
+                                            className="w-10 h-10 object-contain"/>
                                         <div>{standing.team.name}</div>
                                     </div>
                                     

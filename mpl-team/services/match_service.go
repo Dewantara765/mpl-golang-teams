@@ -240,7 +240,7 @@ func (s *MatchService) CompleteMatch(matchID uint) error {
 	awayScore := 0
 
 	for _, game := range match.Games {
-		switch game.WinnerTeamID {
+		switch *game.WinnerTeamID {
 		case *match.HomeTeamID:
 			homeScore++
 		case *match.AwayTeamID:

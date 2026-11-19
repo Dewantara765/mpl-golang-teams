@@ -78,3 +78,22 @@ func (r *GameRepository) UpdateFirstPick(
 		Update("first_pick_team_id", teamID).
 		Error
 }
+
+func (r *GameRepository) FindByTournamentSlug(
+	slug string,
+) ([]models.Game, error) {
+
+	var games []models.Game
+
+	err := r.DB.
+		Joins("JOIN matches ON matches.id = games.match_id").
+		Joins("JOIN events ON events.id = matches.event_id").
+		Joins("JOIN phases ON phases.id = events.phase_id").
+		Joins("JOIN tournaments ON tournaments.id = phases.tournament_id").
+		Where("tournaments.slug = ?", slug).
+		Preload("HeroDrafts").
+		Preload("HeroDrafts.Hero").
+		Find(&games).Error
+
+	return games, err
+}

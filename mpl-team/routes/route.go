@@ -18,6 +18,7 @@ func SetupRoutes(
 	regionController *controllers.RegionController,
 	tournamentController *controllers.TournamentController,
 	phaseController *controllers.PhaseController,
+	heroStatisticController *controllers.HeroStatisticController,
 ) {
 
 	auth := router.Group("/auth")
@@ -88,6 +89,7 @@ func SetupRoutes(
 		tournament.GET("/:tournamentSlug/phases/:phaseSlug", tournamentController.FindPhaseWithMatches)
 		tournament.GET("/slug/:slug", tournamentController.FindTournamentBySlug)
 		tournament.GET("/db/:id", controllers.FindTournamentByID)
+		tournament.GET("/calc/:slug/hero-statistics", heroStatisticController.CalculateBySlug)
 
 	}
 

@@ -39,7 +39,7 @@ type CreateGameInput struct {
 	MatchID         uint
 	GameNumber      int
 	Duration        int
-	WinnerTeamID    uint
+	WinnerTeamID    *uint
 	FirstPickTeamID uint
 }
 
@@ -97,8 +97,8 @@ func (s *GameService) CreateGame(
 		// Validate Winner
 		// =========================
 
-		if input.WinnerTeamID != *match.HomeTeamID &&
-			input.WinnerTeamID != *match.AwayTeamID {
+		if *input.WinnerTeamID != *match.HomeTeamID &&
+			*input.WinnerTeamID != *match.AwayTeamID {
 
 			return fmt.Errorf(
 				"winner team must be one of the teams in this match",
@@ -116,7 +116,7 @@ func (s *GameService) CreateGame(
 
 		_, err = s.TeamRepository.FindByID(
 			tx,
-			input.WinnerTeamID,
+			*input.WinnerTeamID,
 		)
 
 		if err != nil {
@@ -205,22 +205,22 @@ func (s *GameService) CreateGame(
 
 		for _, g := range games {
 
-			if g.WinnerTeamID == *match.HomeTeamID {
+			if *g.WinnerTeamID == *match.HomeTeamID {
 				homeScore++
 			}
 
-			if g.WinnerTeamID == *match.AwayTeamID {
+			if *g.WinnerTeamID == *match.AwayTeamID {
 				awayScore++
 			}
 		}
 
 		// Tambahkan game baru
 
-		if input.WinnerTeamID == *match.HomeTeamID {
+		if *input.WinnerTeamID == *match.HomeTeamID {
 			homeScore++
 		}
 
-		if input.WinnerTeamID == *match.AwayTeamID {
+		if *input.WinnerTeamID == *match.AwayTeamID {
 			awayScore++
 		}
 

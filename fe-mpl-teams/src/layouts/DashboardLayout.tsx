@@ -1,4 +1,5 @@
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useNavigate, useLocation } from "react-router-dom";
+import { useState } from "react";
 
 export default function DashboardLayout(){
     interface User {
@@ -10,6 +11,7 @@ export default function DashboardLayout(){
     }
 
     const storedUser = localStorage.getItem("user");
+    const [heroOpen, setHeroOpen] = useState<boolean>(false)
 
     const user: User | null = storedUser
     ? JSON.parse(storedUser)
@@ -17,6 +19,9 @@ export default function DashboardLayout(){
 
 
     const navigate = useNavigate();
+    const location = useLocation();
+
+    const isHeroActive = location.pathname.startsWith("/dashboard/hero")
 
     const logout = () => {
         localStorage.removeItem("token");
@@ -36,7 +41,39 @@ export default function DashboardLayout(){
                         <NavLink className={({ isActive }) => isActive ? "bg-blue-500 rounded-sm p-0.5" : ""} to="/dashboard/phase">Phase</NavLink>
                         <NavLink className={({ isActive }) => isActive ? "bg-blue-500 rounded-sm p-0.5" : ""} to="/dashboard/event">Event</NavLink>
                         <NavLink className={({ isActive }) => isActive ? "bg-blue-500 rounded-sm p-0.5" : ""} to="/dashboard/match">Match</NavLink>
-                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 rounded-sm p-0.5" : ""} to="/dashboard/hero">Hero</NavLink>
+                         {/* Hero Menu */}
+            <button
+                onClick={() => setHeroOpen(!heroOpen)}
+                className={`flex justify-between items-center text-left ${
+                    isHeroActive ? "text-blue-500" : ""
+                }`}
+            >
+                Hero
+                <span>{heroOpen ? "−" : "+"}</span>
+            </button>
+
+            {(heroOpen || isHeroActive) && (
+                <div className="flex flex-col gap-3 ml-4 border-l-2 border-gray-300 pl-3">
+                    <NavLink
+                        to="/dashboard/hero"
+                        end
+                        className={({ isActive }) =>
+                            isActive ? "text-yellow-500 font-semibold" : ""
+                        }
+                    >
+                        Hero List
+                    </NavLink>
+
+                    <NavLink
+                        to="/dashboard/hero/statistics"
+                        className={({ isActive }) =>
+                            isActive ? "text-yellow-500 font-semibold" : ""
+                        }
+                    >
+                        Hero Statistics
+                    </NavLink>
+                </div>
+            )}
                         <NavLink className={({ isActive }) => isActive ? "bg-blue-500 rounded-sm p-0.5" : ""} to="/dashboard/standing">Standing</NavLink>
                         <NavLink className={({ isActive }) => isActive ? "bg-blue-500 rounded-sm p-0.5" : ""} to="/dashboard/region">Region</NavLink>
                     </div>

@@ -37,6 +37,7 @@ import AdminRoute from '../components/AdminRoute.tsx'
 import RegionIndex from '../views/dashboard/region/index.tsx'
 import RegionCreate from '../views/dashboard/region/create.tsx'
 import RegionEdit from '../views/dashboard/region/edit.tsx'
+import HeroStats from '../views/dashboard/hero/stats.tsx'
     
 export default function AppRoutes() {
   return (
@@ -76,6 +77,7 @@ export default function AppRoutes() {
           <Route path="/dashboard/hero" element={<DashboardHeroIndex/>}/>
           <Route path="/dashboard/hero/create" element={<HeroCreate/>}/>
           <Route path="/dashboard/hero/edit/:id" element={<HeroEdit/>}/>
+          <Route path="/dashboard/hero/statistics" element={<HeroStats/>}/>
           <Route path="/dashboard/standing" element={<DashboardStandingIndex/>}/>
           <Route path="/dashboard/match/:id/game/:game_id/create" element={<CreateDraft/>}/>
           <Route path="/dashboard/match/:id/game/:game_id/update_fp" element={<UpdateFirstPick/>}/>

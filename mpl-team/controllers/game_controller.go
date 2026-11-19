@@ -114,11 +114,11 @@ func (gc *GameController) UpdateFirstPick(c *gin.Context) {
 func (gc *GameController) CreateGame(c *gin.Context) {
 
 	var input struct {
-		MatchID         uint `json:"match_id"`
-		GameNumber      int  `json:"game_number"`
-		Duration        int  `json:"duration"`
-		WinnerTeamID    uint `json:"winner_team_id"`
-		FirstPickTeamID uint `json:"first_pick_team_id"`
+		MatchID         uint  `json:"match_id"`
+		GameNumber      int   `json:"game_number"`
+		Duration        int   `json:"duration"`
+		WinnerTeamID    *uint `json:"winner_team_id"`
+		FirstPickTeamID uint  `json:"first_pick_team_id"`
 	}
 
 	if err := c.ShouldBindJSON(&input); err != nil {
@@ -148,7 +148,7 @@ func (gc *GameController) CreateGame(c *gin.Context) {
 		errors["duration"] = "Duration harus lebih besar dari 0"
 	}
 
-	if input.WinnerTeamID == 0 {
+	if *input.WinnerTeamID == 0 {
 		errors["winner_team_id"] = "Winner team wajib dipilih"
 	}
 

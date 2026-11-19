@@ -92,6 +92,10 @@ func main() {
 		phaseRepository,
 	)
 
+	heroStatisticService := services.NewHeroStatisticService(
+		gameRepository,
+	)
+
 	// =========================
 	// Controllers
 	// =========================
@@ -115,6 +119,8 @@ func main() {
 	tournamentController := controllers.NewTournamentController(tournamentService)
 
 	phaseController := controllers.NewPhaseController(phaseService)
+
+	heroStatisticController := controllers.NewHeroStatisticController(*heroStatisticService)
 
 	// =========================
 	// Router
@@ -142,6 +148,7 @@ func main() {
 		regionController,
 		tournamentController,
 		phaseController,
+		heroStatisticController,
 	)
 
 	r.Static("/uploads", "./uploads")
