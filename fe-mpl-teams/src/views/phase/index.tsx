@@ -285,6 +285,10 @@ const getHeadToHead = (
                 )
 
                 )}
+                <div>
+                    <div className='sub-header-title'>Statistik Hero</div>
+                    <Link to="hero-stats" className='underline text-blue-500'>Lihat Stats Hero</Link>
+                </div>
                 </>
                 }
             

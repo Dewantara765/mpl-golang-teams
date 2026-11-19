@@ -1,11 +1,11 @@
 import {useState, useEffect} from "react"
 import api from "../../../services/axios";
-import { useParams } from "react-router-dom";
-export default function HeroStats(){
+export default function HeroStatsDashboard(){
     const [statistics, setStatistics] = useState<HeroStats[]>([]);
     const [tournaments, setTournaments] = useState<Tournament[]>([]);
     const [selectedTournament, setSelectedTournament] = useState("");
-    const {slug} = useParams()
+    const [sort, setSort] = useState<string>("picks")
+    const [order, setOrder] = useState<string>("desc")
 
     interface HeroStats {
         "hero_id" : number,
@@ -37,7 +37,7 @@ export default function HeroStats(){
         document.title = "Dashboard Hero Stats"
         const fetchHeroStats = async() => {
             try {
-                const response = await api.get(`tournaments/calc/${selectedTournament}/hero-statistics`);
+                const response = await api.get(`tournaments/calc/${selectedTournament}/hero-statistics?sort=${sort}&order=${order}`);
                 setStatistics(response.data.data)
             }catch (error) {
                 console.error("Error fetching heroes", error)
@@ -54,12 +54,16 @@ export default function HeroStats(){
         }
         fetchHeroStats();
         fetchTournaments();
-    },[selectedTournament])
+    },[selectedTournament, sort, order])
 
     return (
         <div>
             <div className="header-title">Hero stats</div>
-            <select className="w-80 select-field"
+            
+            <div className="flex gap-3">
+                <div>
+                    <p className="font-bold">Tournament</p>
+                    <select className="w-80 select-field"
                 value={selectedTournament}
                 onChange={(e) => setSelectedTournament(e.target.value)}
                 >
@@ -71,6 +75,27 @@ export default function HeroStats(){
                     </option>
                 ))}
             </select>
+                </div>
+                <div>
+                    <p className="font-bold">Urutkan</p>
+                    <select className="w-40 select-field" value={sort} onChange={(e) => setSort(e.target.value)}>
+                        <option value="">Pilih ...</option>
+                        <option value="name">Nama Hero</option>
+                        <option value="picks">Pick</option>
+                        <option value="bans">Ban</option>
+                        <option value="picks_or_bans">Pick atau Ban</option>
+                        <option value="winrate">Winrate Overall</option>
+                    </select>
+                </div>
+                <div>
+                    <p className="font-bold">Dari</p>
+                    <select className="w-40 select-field" value={order} onChange={(e) => setOrder(e.target.value)}>
+                        <option value="">Pilih ...</option>
+                        <option value="asc">Ascending</option>
+                        <option value="desc">Descending</option>
+                    </select>
+                </div>
+            </div>
 
             <table className="table-auto border-collapse border border-gray-300 mt-4 p-2">
                     <thead>
