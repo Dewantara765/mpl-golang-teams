@@ -19,11 +19,16 @@ func NewHeroStatisticService(
 	}
 }
 
+type HeroStatisticResponse struct {
+	TotalGames int                    `json:"total_games"`
+	Heroes     []models.HeroStatistic `json:"heroes"`
+}
+
 func (s *HeroStatisticService) Calculate(
 	tournamentSlug string,
 	sortBy string,
 	order string,
-) ([]models.HeroStatistic, error) {
+) (*HeroStatisticResponse, error) {
 
 	allowedSort := map[string]bool{
 		"name":          true,
@@ -44,9 +49,12 @@ func (s *HeroStatisticService) Calculate(
 	games, err := s.GameRepository.FindByTournamentSlug(
 		tournamentSlug,
 	)
+
 	if err != nil {
 		return nil, err
 	}
+
+	totalGames := len(games)
 
 	stats := make(map[uint]*models.HeroStatistic)
 
@@ -177,5 +185,8 @@ func (s *HeroStatisticService) Calculate(
 		return a < b
 	})
 
-	return result, nil
+	return &HeroStatisticResponse{
+		TotalGames: totalGames,
+		Heroes:     result,
+	}, nil
 }

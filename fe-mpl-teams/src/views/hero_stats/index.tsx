@@ -41,7 +41,7 @@ export default function HeroStats(){
             try {
                 setLoading(true)
                 const response = await api.get(`tournaments/calc/${slug}/hero-statistics?sort=${sort}&order=${order}`);
-                setStatistics(response.data.data)
+                setStatistics(response.data.data.heroes)
             }catch (error) {
                 console.error("Error fetching heroes", error)
             }finally {

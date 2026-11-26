@@ -3,6 +3,7 @@ import api from "../../../services/axios";
 export default function HeroStatsDashboard(){
     const [statistics, setStatistics] = useState<HeroStats[]>([]);
     const [tournaments, setTournaments] = useState<Tournament[]>([]);
+    const [total_games, setTotalGames] = useState<number>(0);
     const [selectedTournament, setSelectedTournament] = useState("");
     const [sort, setSort] = useState<string>("picks")
     const [order, setOrder] = useState<string>("desc")
@@ -38,7 +39,8 @@ export default function HeroStatsDashboard(){
         const fetchHeroStats = async() => {
             try {
                 const response = await api.get(`tournaments/calc/${selectedTournament}/hero-statistics?sort=${sort}&order=${order}`);
-                setStatistics(response.data.data)
+                setStatistics(response.data.data.heroes)
+                setTotalGames(response.data.data.total_games)
             }catch (error) {
                 console.error("Error fetching heroes", error)
             }
@@ -96,6 +98,7 @@ export default function HeroStatsDashboard(){
                     </select>
                 </div>
             </div>
+            <p className="m-2">Jumlah games : <b>{total_games}</b></p>
 
             <table className="table-auto border-collapse border border-gray-300 mt-4 p-2">
                     <thead>
