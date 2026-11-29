@@ -8,6 +8,7 @@ export default function DashboardLayout(){
         username: string;
         email: string;
         role: "admin" | "user";
+        avatar: string;
     }
 
     const storedUser = localStorage.getItem("user");
@@ -32,15 +33,16 @@ export default function DashboardLayout(){
 
     return (
         <div className="min-h-screen flex">
-            <div className="w-60 min-h-screen font-semibold text-white bg-gray-500 ">
+            <div className="w-60 min-h-screen border-blue-300 border-r-2">
                 <div className="flex justify-between flex-col items-center h-full p-4">
                     <div className="flex flex-col items-center">
                         <div className="mb-4 font-bold text-lg">Dashboard</div>
-                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 rounded-sm p-0.5" : ""} to="/dashboard/team">Team</NavLink>
-                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 rounded-sm p-0.5" : ""} to="/dashboard/tournament">Tournament</NavLink>
-                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 rounded-sm p-0.5" : ""} to="/dashboard/phase">Phase</NavLink>
-                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 rounded-sm p-0.5" : ""} to="/dashboard/event">Event</NavLink>
-                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 rounded-sm p-0.5" : ""} to="/dashboard/match">Match</NavLink>
+                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 text-white rounded-sm p-0.5" : ""} to="/dashboard/home">Home</NavLink>
+                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 text-white rounded-sm p-0.5" : ""} to="/dashboard/team">Team</NavLink>
+                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 text-white rounded-sm p-0.5" : ""} to="/dashboard/tournament">Tournament</NavLink>
+                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 text-white rounded-sm p-0.5" : ""} to="/dashboard/phase">Phase</NavLink>
+                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 text-white rounded-sm p-0.5" : ""} to="/dashboard/event">Event</NavLink>
+                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 text-white rounded-sm p-0.5" : ""} to="/dashboard/match">Match</NavLink>
                          {/* Hero Menu */}
             <button
                 onClick={() => setHeroOpen(!heroOpen)}
@@ -74,10 +76,14 @@ export default function DashboardLayout(){
                     </NavLink>
                 </div>
             )}
-                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 rounded-sm p-0.5" : ""} to="/dashboard/standing">Standing</NavLink>
-                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 rounded-sm p-0.5" : ""} to="/dashboard/region">Region</NavLink>
+                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 text-white rounded-sm p-0.5" : ""} to="/dashboard/standing">Standing</NavLink>
+                        <NavLink className={({ isActive }) => isActive ? "bg-blue-500 text-white rounded-sm p-0.5" : ""} to="/dashboard/region">Region</NavLink>
                     </div>
                     <div>
+                        <img src={user?.avatar ? `http://localhost:8080${user.avatar}`: "/avatars/default.jpg"}
+                            alt={user?.username}
+                            className="w-10 h-10 rounded-full object-cover"
+                        />
                         <p className="font-semibold mb-2">
                             {user?.username ?? "Guest"}
                         </p>

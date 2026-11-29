@@ -19,6 +19,7 @@ func SetupRoutes(
 	tournamentController *controllers.TournamentController,
 	phaseController *controllers.PhaseController,
 	heroStatisticController *controllers.HeroStatisticController,
+	dashboardController *controllers.DashboardController,
 ) {
 
 	auth := router.Group("/auth")
@@ -150,5 +151,10 @@ func SetupRoutes(
 		region.GET("", regionController.FindRegions)
 		region.GET("/:id", regionController.FindRegionByID)
 
+	}
+
+	dashboard := router.Group("/dashboard")
+	{
+		dashboard.GET("/statistics", dashboardController.GetStatistics)
 	}
 }

@@ -129,6 +129,7 @@ func (ac *AuthController) Register(c *gin.Context) {
 		Email:    input.Email,
 		Password: string(hashedPassword),
 		Role:     models.RoleUser,
+		Avatar:   "/avatars/default.png",
 	}
 
 	if err := ac.DB.Create(&user).Error; err != nil {

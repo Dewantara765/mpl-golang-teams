@@ -32,13 +32,16 @@ import DashboardStandingIndex from '../views/dashboard/standing/index.tsx'
 import PhaseMatches from '../views/phase/match.tsx'
 import CreateDraft from '../views/dashboard/match/create_draft.tsx'
 import UpdateFirstPick from '../views/dashboard/match/update_fp.tsx'
-import Login from '../views/dashboard/auth/login.tsx'
+import DashboardLogin from '../views/dashboard/auth/login.tsx'
 import AdminRoute from '../components/AdminRoute.tsx'
 import RegionIndex from '../views/dashboard/region/index.tsx'
 import RegionCreate from '../views/dashboard/region/create.tsx'
 import RegionEdit from '../views/dashboard/region/edit.tsx'
 import HeroStats from '../views/hero_stats/index.tsx'
 import HeroStatsDashboard from '../views/dashboard/hero/stats.tsx'
+import Login from '../views/auth/login.tsx'
+import DashboardHome from '../views/dashboard/home/index.tsx'
+
     
 export default function AppRoutes() {
   return (
@@ -54,11 +57,13 @@ export default function AppRoutes() {
         
       </Route>
       <Route element={<AuthLayout />}>
-        <Route path="/dashboard/login" element={<Login/>}/>
+        <Route path="/dashboard/login" element={<DashboardLogin/>}/>
+        <Route path="/login" element={<Login/>}/>
       
       </Route>
       <Route element={<AdminRoute/>}>
         <Route element={<DashboardLayout />}>
+          <Route path="/dashboard/home" element={<DashboardHome />} />
           <Route path="/dashboard/team" element={<Team />} />
           <Route path="/dashboard/team/create" element={<TeamCreate />} />
           <Route path="/dashboard/team/edit/:id" element={<TeamEdit />} />

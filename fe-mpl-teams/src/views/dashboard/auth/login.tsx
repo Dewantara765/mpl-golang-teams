@@ -2,7 +2,7 @@ import api from "../../../services/axios"
 import { useState, type FormEventHandler } from "react"
 import { useNavigate } from "react-router-dom"
 
-export default function Login(){
+export default function DashboardLogin(){
     const navigate = useNavigate();
 
     const [login, setLogin] = useState("");
@@ -58,7 +58,7 @@ const submit : FormEventHandler<HTMLFormElement>= async(e) => {
     }
     return (
         <div className="w-xl bg-gray-400">
-            <p className="text-2xl font-bold text-center">Login</p>
+            <p className="text-2xl font-bold text-center">Dashboard Login</p>
             <form onSubmit={submit} className="flex flex-col m-4">
                 <div className="mb-4">
                     <div>   
@@ -79,6 +79,7 @@ const submit : FormEventHandler<HTMLFormElement>= async(e) => {
             </p>
         )}
                 <button className="button w-full">Login</button>
+                <div className="text-xs m-2">*Gunakan akun admin untuk login ke dashboard.</div>
             </form>
         </div>
     )

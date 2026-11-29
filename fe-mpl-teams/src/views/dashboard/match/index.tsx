@@ -140,8 +140,9 @@ export default function DashboardMatchIndex(){
             <Link to="/dashboard/match/create" className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
                 Create Match
             </Link>
-
-            <select
+            <div className="my-4">
+                <label htmlFor=""></label>
+                <select className="w-80 select-field"
                 value={selectedTournament}
                 onChange={(e) => handleTournamentChange(e.target.value)}
                 >
@@ -151,6 +152,8 @@ export default function DashboardMatchIndex(){
                     </option>
                 ))}
             </select>
+            </div>
+
             <table className="table-container">
                     <thead>
                         <tr>

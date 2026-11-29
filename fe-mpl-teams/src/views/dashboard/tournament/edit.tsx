@@ -5,10 +5,17 @@ export default function TournamentEdit(){
     const {id} = useParams()
     const navigate = useNavigate()
     const [tournament, setTournament] = useState<[] | null>(null)
+    const [regions, setRegions] = useState<Region[]>([]);
+    const [region_id, setRegionId] = useState<number>(0);
     const [name, setName]= useState<string>("")
     const [slug, setSlug]= useState<string>("")
     const [start_date, setStartDate]= useState<string>("")
     const [end_date, setEndDate]= useState<string>("")
+
+    interface Region {
+        id: number,
+        name: string,
+    }
 
 
     useEffect(() => {
@@ -21,12 +28,23 @@ export default function TournamentEdit(){
                 setSlug(response.data.data.slug)
                 setStartDate(response.data.data.start_date)
                 setEndDate(response.data.data.end_date)
+                setRegionId(response.data.data.region_id)
             }catch (error) {
                 console.error('Error fetching tournaments:', error);
             }
             
         };
+
+        const fetchRegions = async () => {
+            try {
+                const response = await api.get("/regions")
+                setRegions(response.data.data)
+            } catch (error : any) {
+                console.error("Error fetching regions:", error)
+            }
+        }
         fetchTournament()
+        fetchRegions()
     },[slug])
 
     const handleSubmit = async(event: React.FormEvent<HTMLFormElement>) => {
@@ -65,6 +83,17 @@ export default function TournamentEdit(){
                     <label htmlFor="endDate" className="block input-label">End Date</label>
                     <input value={end_date} type="date" id="endDate" className="mt-1 block w-50 input-field" 
                     onChange={(e) => setEndDate(e.target.value)} />
+                </div>
+                <div className="flex gap-2 items-center">
+                    <label htmlFor="region" className="block w-40 text-md font-medium text-gray-700">Region</label>
+                    <select name="region" id="region" value={region_id} className="w-80 border border-gray-500 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                    onChange={(e) => setRegionId(Number(e.target.value))}>
+                        <option value="">Pilih Region..</option>
+                    {regions.map((region) => (
+                        <option key={region.id} value={region.id}>{region.name}</option>
+                    ))}
+                    
+                    </select>
                 </div>
                 
                 <button type="submit" className="mt-4 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Update Tournament</button>

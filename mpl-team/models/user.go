@@ -17,4 +17,5 @@ type User struct {
 	Password string   `gorm:"type:varchar(255);not null" json:"-"`
 	Email    string   `gorm:"type:varchar(191);not null;uniqueIndex" json:"email"`
 	Role     UserRole `gorm:"type:varchar(20);not null;default:user" json:"role"`
+	Avatar   string   `gorm:"default:'/avatars/default.jpg'" json:"avatar"`
 }

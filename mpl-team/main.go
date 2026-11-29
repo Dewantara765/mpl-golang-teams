@@ -122,6 +122,8 @@ func main() {
 
 	heroStatisticController := controllers.NewHeroStatisticController(*heroStatisticService)
 
+	dashboardController := controllers.NewDashboardController()
+
 	// =========================
 	// Router
 	// =========================
@@ -149,6 +151,7 @@ func main() {
 		tournamentController,
 		phaseController,
 		heroStatisticController,
+		dashboardController,
 	)
 
 	r.Static("/uploads", "./uploads")

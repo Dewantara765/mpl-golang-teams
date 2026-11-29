@@ -7,15 +7,33 @@ export default function TournamentCreate() {
     const [slug, setSlug]= useState<string>("")
     const [start_date, setStartDate]= useState<string>("")
     const [end_date, setEndDate]= useState<string>("")
+    const [regions, setRegions] = useState<Region[]>([])
+    const [region_id, setRegionId] = useState<number>(0);
     const [errors, setErrors] = useState<{name?: string, slug?: string, start_date?: string, end_date?: string}>({})
     const navigate = useNavigate()
+
+    interface Region {
+        id : number,
+        name: string,
+    }
+
     useEffect(() => {
         document.title = "Create Tournament"
+
+        const fetchRegions = async () => {
+            try {
+                const response = await api.get("/regions")
+                setRegions(response.data.data)
+            } catch (error : any) {
+                console.error("Error fetching regions:", error)
+            }
+        }
+        fetchRegions()
     },[])
     
     const handleSubmit = async(event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault()
-        const data = {name, slug, start_date, end_date}
+        const data = {name, slug, start_date, end_date, region_id}
         try {
             await api.post("/api/admin/tournaments", data, 
                 {headers: {"Content-Type" : "application/json"},}
@@ -58,6 +76,17 @@ export default function TournamentCreate() {
                     <input value={end_date} type="date" id="endDate" className="mt-1 block w-50 input-field" 
                     onChange={(e) => setEndDate(e.target.value)} />
                     {errors.end_date && <p className="text-red-500 text-sm">{errors.end_date}</p>}
+                </div>
+                <div className="flex gap-2 items-center">
+                    <label htmlFor="region" className="block w-40 text-md font-medium text-gray-700">Region</label>
+                    <select name="region" id="region" value={region_id} className="w-80 border border-gray-500 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                    onChange={(e) => setRegionId(Number(e.target.value))}>
+                        <option value="">Pilih Region..</option>
+                    {regions.map((region) => (
+                        <option key={region.id} value={region.id}>{region.name}</option>
+                    ))}
+                    
+                    </select>
                 </div>
                 
                 
