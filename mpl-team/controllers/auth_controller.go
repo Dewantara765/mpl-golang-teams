@@ -123,13 +123,15 @@ func (ac *AuthController) Register(c *gin.Context) {
 		return
 	}
 
+	defaultAvatar := "/avatars/default.png"
+
 	user := models.User{
 		Name:     input.Name,
 		Username: input.Username,
 		Email:    input.Email,
 		Password: string(hashedPassword),
 		Role:     models.RoleUser,
-		Avatar:   "/avatars/default.png",
+		Avatar:   &defaultAvatar,
 	}
 
 	if err := ac.DB.Create(&user).Error; err != nil {

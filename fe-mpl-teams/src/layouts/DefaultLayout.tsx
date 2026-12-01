@@ -1,4 +1,5 @@
-import { NavLink, Outlet, useNavigate,  } from "react-router-dom";
+import { Link, NavLink, Outlet, useNavigate,  } from "react-router-dom";
+import UserDropdown from "../components/UserDropdown";
 
 
 export default function DefaultLayout(){
@@ -26,8 +27,8 @@ export default function DefaultLayout(){
         navigate("/login", { replace: true });
     };
     return (
-        <div className="w-full h-10 bg-sky-500 ">
-            <div className="flex justify-between items-center h-full px-4 text-white font-semibold">
+        <div className="w-full h-10 bg-teal-500 ">
+            <div className="flex justify-between items-center h-full px-4 font-semibold">
                 <div className="flex gap-3">
                     <NavLink to="/">Home</NavLink>
                     <NavLink to="/tournament">Tournament</NavLink>
@@ -35,9 +36,10 @@ export default function DefaultLayout(){
                 </div>
                 <div className="flex gap-2">
                     {user?.username ?? "Guest"}
-                    <button className="bg-red-500 text-white p-1 rounded" onClick={logout}>
-                        Logout
-                        </button>
+                    { user ? <UserDropdown user={user} /> :
+                        <Link className="bg-blue-500 text-white p-1 rounded" to="/login">
+                        Login
+                        </Link>}
                 </div>
                 
                 

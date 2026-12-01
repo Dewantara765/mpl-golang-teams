@@ -9,6 +9,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/golang-jwt/jwt/v5"
 
+	"fmt"
 	"mpl-team/models"
 )
 
@@ -22,52 +23,45 @@ func AuthMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		authHeader := c.GetHeader("Authorization")
 
-		parts := strings.Fields(authHeader)
-		if len(parts) != 2 || !strings.EqualFold(parts[0], "Bearer") {
+		if authHeader == "" {
 			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
-				"message": "Token autentikasi diperlukan",
+				"message": "Token tidak ditemukan",
 			})
 			return
 		}
 
+		tokenString := strings.TrimPrefix(authHeader, "Bearer ")
+
 		secret := os.Getenv("JWT_SECRET")
-		if secret == "" {
-			c.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{
-				"message": "Konfigurasi autentikasi belum tersedia",
-			})
-			return
-		}
 
 		claims := &AuthClaims{}
 
 		token, err := jwt.ParseWithClaims(
-			parts[1],
+			tokenString,
 			claims,
-			func(token *jwt.Token) (any, error) {
-				if token.Method != jwt.SigningMethodHS256 {
-					return nil, jwt.ErrSignatureInvalid
+			func(token *jwt.Token) (interface{}, error) {
+				if _, ok := token.Method.(*jwt.SigningMethodHMAC); !ok {
+					return nil, fmt.Errorf("unexpected signing method")
 				}
 
 				return []byte(secret), nil
 			},
 		)
 
-		if err != nil || token == nil || !token.Valid {
+		if err != nil || !token.Valid {
 			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
-				"message": "Token tidak valid atau sudah kedaluwarsa",
+				"message": "Token tidak valid",
 			})
 			return
 		}
 
-		if claims.UserID == 0 ||
-			(claims.Role != models.RoleAdmin && claims.Role != models.RoleUser) {
+		if claims.UserID == 0 {
 			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
-				"message": "Claims token tidak valid",
+				"message": "User ID tidak valid",
 			})
 			return
 		}
 
-		// Simpan identitas user untuk handler berikutnya.
 		c.Set("user_id", claims.UserID)
 		c.Set("role", claims.Role)
 

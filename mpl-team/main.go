@@ -45,6 +45,7 @@ func main() {
 	regionRepository := repositories.NewRegionRepository(db)
 	tournamentRepository := repositories.NewTournamentRepository(db)
 	phaseRepository := repositories.NewPhaseRepository(db)
+	userRepository := repositories.NewUserRepository(db)
 
 	// =========================
 	// Services
@@ -96,6 +97,10 @@ func main() {
 		gameRepository,
 	)
 
+	userService := services.NewUserService(
+		userRepository,
+	)
+
 	// =========================
 	// Controllers
 	// =========================
@@ -123,6 +128,8 @@ func main() {
 	heroStatisticController := controllers.NewHeroStatisticController(*heroStatisticService)
 
 	dashboardController := controllers.NewDashboardController()
+
+	userController := controllers.NewUserController(userService)
 
 	// =========================
 	// Router
@@ -152,6 +159,7 @@ func main() {
 		phaseController,
 		heroStatisticController,
 		dashboardController,
+		userController,
 	)
 
 	r.Static("/uploads", "./uploads")

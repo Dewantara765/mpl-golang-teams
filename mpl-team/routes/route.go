@@ -20,6 +20,7 @@ func SetupRoutes(
 	phaseController *controllers.PhaseController,
 	heroStatisticController *controllers.HeroStatisticController,
 	dashboardController *controllers.DashboardController,
+	userController *controllers.UserController,
 ) {
 
 	auth := router.Group("/auth")
@@ -27,6 +28,15 @@ func SetupRoutes(
 		auth.POST("/register", authController.Register)
 		auth.POST("/login", authController.Login)
 	}
+
+	api := router.Group("/api")
+	api.Use(
+		middleware.AuthMiddleware(),
+	)
+	api.GET("/profile", userController.GetProfile)
+	api.PUT("/profile", userController.UpdateProfile)
+	api.PUT("/profile/avatar", userController.UpdateAvatar)
+	api.PUT("/profile/password", userController.UpdatePassword)
 
 	admin := router.Group("/api/admin")
 	admin.Use(
