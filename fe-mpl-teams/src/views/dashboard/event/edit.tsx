@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react"
 import { useNavigate, useParams } from "react-router-dom";
+import {toast} from "react-toastify"
 import api from "../../../services/axios";
 export default function EventEdit() {
     const { id } = useParams();
@@ -53,6 +54,7 @@ export default function EventEdit() {
                 headers: {"Content-Type" : "application/json"},}
             );
             navigate("/dashboard/event")
+            toast.success("Event sukses diperbarui!")
         } catch (error : any) {
             if (error.response && error.response.data && error.response.data.errors) {
                 setErrors(error.response.data.errors)

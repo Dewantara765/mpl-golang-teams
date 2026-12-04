@@ -42,6 +42,7 @@ import HeroStatsDashboard from '../views/dashboard/hero/stats.tsx'
 import Login from '../views/auth/login.tsx'
 import DashboardHome from '../views/dashboard/home/index.tsx'
 import UserProfile from '../views/profile/home.tsx'
+import Favourite from '../views/profile/favourite.tsx'
 
     
 export default function AppRoutes() {
@@ -56,6 +57,7 @@ export default function AppRoutes() {
         <Route path="/heroes" element={<HeroIndex/>}/>
         <Route path="/tournament/:slug/:phaseSlug" element={<PhaseMatches/>}/>
         <Route path="/profile" element={<UserProfile/>}/>
+        <Route path="/favourite" element={<Favourite/>}/>
         
       </Route>
       <Route element={<AuthLayout />}>

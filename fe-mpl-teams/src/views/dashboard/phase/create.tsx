@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import {toast} from "react-toastify"
 import  api  from "../../../services/axios"
 import { useNavigate } from "react-router-dom"
 export default function PhaseCreate(){
@@ -36,6 +37,7 @@ export default function PhaseCreate(){
             await api.post("/api/admin/phases", data, {
                 headers: {"Content-Type" : "application/json"},}
             );
+            toast.success("Phase created successfully!")
             navigate("/dashboard/phase")
         } catch (error : any) {
             if (error.response && error.response.data && error.response.data.errors) {

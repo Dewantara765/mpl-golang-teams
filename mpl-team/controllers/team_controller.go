@@ -54,11 +54,14 @@ func (tc *TeamController) FindTeams(c *gin.Context) {
 		return
 	}
 
+	totalPages := (totalCount + int64(pagination.PageSize) - 1) / int64(pagination.PageSize)
+
 	c.JSON(http.StatusOK, gin.H{
-		"data": teams,
-		"meta": gin.H{
-			"total": totalCount,
-		},
+		"data":        teams,
+		"page":        pagination.Page,
+		"page_size":   pagination.PageSize,
+		"total":       totalCount,
+		"total_pages": totalPages,
 	})
 }
 

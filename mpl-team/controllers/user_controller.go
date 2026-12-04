@@ -2,6 +2,7 @@ package controllers
 
 import (
 	"errors"
+	"mpl-team/config"
 	userdto "mpl-team/dto/user"
 	apperrors "mpl-team/errors"
 	"mpl-team/services"
@@ -25,7 +26,7 @@ func NewUserController(
 
 func (c *UserController) GetProfile(ctx *gin.Context) {
 	userID := ctx.GetUint("user_id")
-	profile, err := c.UserService.GetProfile(userID)
+	profile, err := c.UserService.GetProfile(config.DB, userID)
 	if err != nil {
 		ctx.JSON(http.StatusBadRequest, gin.H{
 			"message": err.Error(),
@@ -50,7 +51,7 @@ func (c *UserController) UpdateProfile(ctx *gin.Context) {
 		return
 	}
 
-	profile, err := c.UserService.UpdateProfile(userID, input)
+	profile, err := c.UserService.UpdateProfile(config.DB, userID, input)
 
 	if err != nil {
 		ctx.JSON(http.StatusBadRequest, gin.H{
@@ -73,7 +74,7 @@ func (c *UserController) UpdateAvatar(ctx *gin.Context) {
 		file = nil
 	}
 
-	profile, err := c.UserService.UpdateAvatar(userID, file)
+	profile, err := c.UserService.UpdateAvatar(config.DB, userID, file)
 
 	if err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
@@ -123,6 +124,7 @@ func (c *UserController) UpdatePassword(ctx *gin.Context) {
 	}
 
 	err := c.UserService.UpdatePassword(
+		config.DB,
 		userID,
 		req.CurrentPassword,
 		req.NewPassword,

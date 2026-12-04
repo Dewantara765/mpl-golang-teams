@@ -55,10 +55,12 @@ export default function MatchIndex() {
 
     useEffect(() => {
         const fetchTournaments = async () => {
+            document.title = "Tournament Details"
             try {
                 setLoading(true)
                 const response = await api.get(`/tournaments/slug/${slug}`);
                 setTournament(response.data.data);
+                document.title = `Tournament Details - ${response.data.data.name}`;
             } catch (error) {
                 console.error('Error fetching tournament:', error);
             } finally {
@@ -152,7 +154,6 @@ const getHeadToHead = (
 
     return (
         <div className="p-4">
-            <title>Tournament Details</title>
             {loading ? 
             <div>Loading... </div>
                 : <>

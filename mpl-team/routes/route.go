@@ -21,6 +21,8 @@ func SetupRoutes(
 	heroStatisticController *controllers.HeroStatisticController,
 	dashboardController *controllers.DashboardController,
 	userController *controllers.UserController,
+	teamFavouriteController *controllers.TeamFavouriteController,
+	tournamentFavouriteController *controllers.TournamentFavouriteController,
 ) {
 
 	auth := router.Group("/auth")
@@ -37,6 +39,14 @@ func SetupRoutes(
 	api.PUT("/profile", userController.UpdateProfile)
 	api.PUT("/profile/avatar", userController.UpdateAvatar)
 	api.PUT("/profile/password", userController.UpdatePassword)
+
+	api.POST("/teams/:teamId/favourites", teamFavouriteController.AddFavourite)
+	api.DELETE("/teams/:teamId/favourites", teamFavouriteController.RemoveFavourite)
+	api.GET("/teams/favourites", teamFavouriteController.GetFavourites)
+
+	api.POST("/tournaments/:tournamentId/favourites", tournamentFavouriteController.AddFavourite)
+	api.DELETE("/tournaments/:tournamentId/favourites", tournamentFavouriteController.RemoveFavourite)
+	api.GET("/tournaments/favourites", tournamentFavouriteController.GetFavourites)
 
 	admin := router.Group("/api/admin")
 	admin.Use(

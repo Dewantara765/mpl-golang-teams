@@ -2,6 +2,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import api from "../../../services/axios"
 import { useEffect, useState } from "react"
 import { getPaginationPages } from "../../../../utils/pagination";
+import Pagination from "../../../components/Pagination";
 
 export default function Team() {
     const [teams, setTeams] = useState<[]>([])
@@ -41,7 +42,7 @@ export default function Team() {
                 setSort(sort)
                 setOrder(order)
                 setTeams(response.data.data)
-                setTotalPage(response.data.totalPage)
+                setTotalPage(response.data.total_pages)
             }
             fetchTeams()
         } catch (error) {
@@ -112,67 +113,7 @@ export default function Team() {
             ) : (
                 <p>No teams available.</p>
             )}
-            <div className="flex items-center gap-2 mt-6">
-
-                    {/* Previous */}
-                    {page !== 1 ?
-                    <Link to={`/dashboard/team?page=${page - 1}&order=desc`}>
-                        <button
-                            className="px-3 py-2 border rounded"
-                        >
-                            Previous
-                        </button>
-                    </Link>
-                    : 
-                    <button
-                            className="px-3 py-2 border rounded opacity-50"
-                        >
-                            Previous
-                        </button>}
-
-                    {/* Page Numbers */}
-                    {pages.map((item, index) => {
-
-                        if (item === "...") {
-                            return (
-                                <span key={`dots-${index}`} className="px-2">
-                                    ...
-                                </span>
-                            );
-                        }
-
-                        return (
-                        <Link key={item} to={`/dashboard/team?page=${item}&order=${order}`}>
-                            <button
-                                className={`px-3 py-2 border rounded ${
-                                    page === item
-                                        ? "bg-blue-600 text-white"
-                                        : "bg-white text-black"
-                                }`}
-                            >
-                                {item}
-                            </button>
-                        </Link>
-                        );
-                    })}
-
-                    {/* Next */}
-                    {page !== totalPage ?
-                    <Link to={`/dashboard/team?page=${page + 1}&order=desc`}>
-                        <button
-                            className="px-3 py-2 border rounded"
-                        >
-                            Next
-                        </button>
-                    </Link>
-                    : 
-                    <button
-                            className="px-3 py-2 border rounded opacity-50"
-                        >
-                            Next
-                        </button>}
-
-                </div>
+            <Pagination page={page} total_pages={totalPage} pages={pages} order={order} baseUrl="/dashboard/team"/>
         </div>
     )
 }

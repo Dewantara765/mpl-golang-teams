@@ -14,9 +14,9 @@ func NewUserRepository(db *gorm.DB) *UserRepository {
 	return &UserRepository{DB: db}
 }
 
-func (r *UserRepository) FindByID(id uint) (*models.User, error) {
+func (r *UserRepository) FindByID(tx *gorm.DB, id uint) (*models.User, error) {
 	var user models.User
-	if err := r.DB.First(&user, id).Error; err != nil {
+	if err := tx.First(&user, id).Error; err != nil {
 		return nil, err
 	}
 	return &user, nil

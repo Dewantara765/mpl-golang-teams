@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import { useNavigate } from "react-router-dom";
 import  api  from "../../../services/axios";
-import Select from "react-select";
+import {toast} from "react-toastify";
 import AsyncSelect from "react-select/async";
 export default function CreateMatch() {
     const [teams, setTeams] = useState<Team[]>([]);
@@ -78,6 +78,7 @@ export default function CreateMatch() {
         try {
             await api.post("/api/admin/matches", data);
             navigate("/dashboard/match");
+            toast.success("Match berhasil dibuat!");
         } catch (error : any) {
             console.error("Error creating match:", error);
             setErrors(

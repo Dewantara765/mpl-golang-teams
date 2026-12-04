@@ -1,4 +1,5 @@
 import {useEffect, useState} from "react"
+import {toast} from "react-toastify"
 import { useNavigate, useParams } from "react-router-dom";
 import  api  from "../../../services/axios";
 export default function PhaseEdit() {
@@ -40,6 +41,7 @@ export default function PhaseEdit() {
                 headers: {"Content-Type" : "application/json"},}
             );
             navigate("/dashboard/phase")
+            toast.success("Phase updated successfully!")
         } catch (error : any) {
             if (error.response && error.response.data && error.response.data.errors) {
                 setErrors(error.response.data.errors)

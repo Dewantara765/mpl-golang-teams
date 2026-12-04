@@ -21,5 +21,7 @@ func main() {
 		&models.User{},
 		&models.Region{},
 		&models.HeroStatistic{},
+		&models.TeamFavourite{},
+		&models.TournamentFavourite{},
 	)
 }

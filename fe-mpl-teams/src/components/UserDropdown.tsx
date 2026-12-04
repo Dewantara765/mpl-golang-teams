@@ -4,7 +4,8 @@ import { Link, useNavigate } from "react-router-dom"
 import {
     UserCircle,
     LogOut,
-    ChevronDown
+    ChevronDown,
+    Star
 } from "lucide-react"
 
 interface User {
@@ -88,6 +89,17 @@ export default function UserDropdown({ user }: Props) {
                         >
                             <UserCircle size={18} />
                             User Profile
+                        </Link>
+
+                        <Link
+                            to="/favourite"
+                            onClick={() => setIsOpen(false)}
+                            className="flex items-center gap-2
+                                px-3 py-2 rounded-md
+                                hover:bg-gray-100"
+                        >
+                            <Star size={18} />
+                            Favourite
                         </Link>
 
                         <button

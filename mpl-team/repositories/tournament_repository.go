@@ -45,10 +45,10 @@ func (r *TournamentRepository) FindBySlug(slug string) (*models.Tournament, erro
 
 }
 
-func (r *TournamentRepository) FindByID(id uint) (*models.Tournament, error) {
+func (r *TournamentRepository) FindByID(tx *gorm.DB, id uint) (*models.Tournament, error) {
 	var tournament models.Tournament
 
-	if err := r.DB.Preload("Phases").
+	if err := tx.Preload("Phases").
 		Preload("Phases.Events").
 		Preload("Phases.Standings", func(db *gorm.DB) *gorm.DB {
 			return db.Order(`

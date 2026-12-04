@@ -30,8 +30,8 @@ func NewUserService(
 	}
 }
 
-func (s *UserService) GetProfile(userID uint) (*models.User, error) {
-	user, err := s.UserRepository.FindByID(userID)
+func (s *UserService) GetProfile(tx *gorm.DB, userID uint) (*models.User, error) {
+	user, err := s.UserRepository.FindByID(tx, userID)
 	if err != nil {
 		return nil, err
 	}
@@ -39,11 +39,12 @@ func (s *UserService) GetProfile(userID uint) (*models.User, error) {
 }
 
 func (s *UserService) UpdateProfile(
+	tx *gorm.DB,
 	userID uint,
 	input userdto.UpdateProfileInput,
 ) (*models.User, error) {
 
-	user, err := s.UserRepository.FindByID(userID)
+	user, err := s.UserRepository.FindByID(tx, userID)
 	if err != nil {
 		return nil, err
 	}
@@ -82,11 +83,12 @@ func (s *UserService) UpdateProfile(
 }
 
 func (s *UserService) UpdateAvatar(
+	tx *gorm.DB,
 	userID uint,
 	file *multipart.FileHeader,
 ) (*models.User, error) {
 
-	user, err := s.UserRepository.FindByID(userID)
+	user, err := s.UserRepository.FindByID(tx, userID)
 	if err != nil {
 		return nil, err
 	}
@@ -155,6 +157,7 @@ func (s *UserService) UpdateAvatar(
 }
 
 func (s *UserService) UpdatePassword(
+	tx *gorm.DB,
 	userID uint,
 	currentPassword string,
 	newPassword string,
@@ -162,7 +165,7 @@ func (s *UserService) UpdatePassword(
 ) error {
 
 	// 1. Cari user
-	user, err := s.UserRepository.FindByID(userID)
+	user, err := s.UserRepository.FindByID(tx, userID)
 	if err != nil {
 		return err
 	}

@@ -46,6 +46,8 @@ func main() {
 	tournamentRepository := repositories.NewTournamentRepository(db)
 	phaseRepository := repositories.NewPhaseRepository(db)
 	userRepository := repositories.NewUserRepository(db)
+	teamFavouriteRepository := repositories.NewTeamFavouriteRepository(db)
+	tournamentFavouriteRepository := repositories.NewTournamentFavouriteRepository(db)
 
 	// =========================
 	// Services
@@ -101,6 +103,18 @@ func main() {
 		userRepository,
 	)
 
+	teamFavouriteService := services.NewTeamFavouriteService(
+		teamFavouriteRepository,
+		teamRepository,
+		userRepository,
+	)
+
+	tournamentFavouriteService := services.NewTournamentFavouriteService(
+		tournamentFavouriteRepository,
+		tournamentRepository,
+		userRepository,
+	)
+
 	// =========================
 	// Controllers
 	// =========================
@@ -131,6 +145,10 @@ func main() {
 
 	userController := controllers.NewUserController(userService)
 
+	teamFavouriteController := controllers.NewTeamFavouriteController(teamFavouriteService)
+
+	tournamentFavouriteController := controllers.NewTournamentFavouriteController(tournamentFavouriteService)
+
 	// =========================
 	// Router
 	// =========================
@@ -160,6 +178,8 @@ func main() {
 		heroStatisticController,
 		dashboardController,
 		userController,
+		teamFavouriteController,
+		tournamentFavouriteController,
 	)
 
 	r.Static("/uploads", "./uploads")

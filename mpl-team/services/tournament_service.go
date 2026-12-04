@@ -2,9 +2,15 @@ package services
 
 import (
 	"errors"
+	"fmt"
+	"mime/multipart"
+	"mpl-team/config"
 	apperrors "mpl-team/errors"
 	"mpl-team/models"
 	"mpl-team/repositories"
+	"os"
+	"path/filepath"
+	"strings"
 	"time"
 
 	"gorm.io/gorm"
@@ -88,84 +94,172 @@ func (s *TournamentService) Create(input CreateTournamentInput) (*models.Tournam
 		return nil, err
 	}
 
-	return s.TournamentRepository.FindByID(tournament.ID)
+	return s.TournamentRepository.FindByID(config.DB, tournament.ID)
 }
 
-type UpdateTournamentInput struct {
-	Name      *string
-	StartDate *string
-	EndDate   *string
-	Slug      *string
-	RegionID  *uint
-}
-
-func (s *TournamentService) UpdateTournament(
+func (s *TournamentService) Update(
 	id uint,
-	input UpdateTournamentInput,
+	name string,
+	startDate string,
+	endDate string,
+	slug string,
+	regionID uint,
+	file *multipart.FileHeader,
 ) (*models.Tournament, error) {
 
-	tournament, err := s.TournamentRepository.FindByID(id)
+	// Cari tournament
+	tournament, err := s.TournamentRepository.FindByID(config.DB, id)
 	if err != nil {
 		return nil, err
 	}
 
-	// Partial update
-	if input.Name != nil {
-		tournament.Name = *input.Name
+	name = strings.TrimSpace(name)
+	startDate = strings.TrimSpace(startDate)
+	endDate = strings.TrimSpace(endDate)
+	slug = strings.TrimSpace(slug)
+
+	// Default ke regionID lama
+
+	// Update field jika diisi
+	if name != "" {
+		tournament.Name = name
 	}
 
-	if input.StartDate != nil {
-		tournament.StartDate = *input.StartDate
+	if startDate != "" {
+		tournament.StartDate = startDate
 	}
 
-	if input.EndDate != nil {
-		tournament.EndDate = *input.EndDate
+	if endDate != "" {
+		tournament.EndDate = endDate
 	}
 
-	if input.Slug != nil {
-		tournament.Slug = *input.Slug
+	if slug != "" {
+		tournament.Slug = slug
 	}
 
-	// Validasi
-	validationErrors := make(map[string]string)
+	if regionID != 0 {
+		region, err := s.TournamentRepository.FindRegionByID(regionID)
+		if err != nil {
+			return nil, err
+		}
 
-	startDate, startErr := time.Parse(
-		"2006-01-02",
-		tournament.StartDate,
-	)
-
-	endDate, endErr := time.Parse(
-		"2006-01-02",
-		tournament.EndDate,
-	)
-
-	if startErr != nil {
-		validationErrors["start_date"] =
-			"Start date must be in YYYY-MM-DD format"
+		tournament.RegionID = region.ID
 	}
 
-	if endErr != nil {
-		validationErrors["end_date"] =
-			"End date must be in YYYY-MM-DD format"
-	}
+	oldLogo := tournament.Logo
+	newLogo := ""
 
-	if startErr == nil && endErr == nil &&
-		endDate.Before(startDate) {
-		validationErrors["end_date"] =
-			"End date must be after or equal to start date"
-	}
+	// Upload logo baru jika tersedia
+	if file != nil {
+		if err := os.MkdirAll("uploads/tournaments", os.ModePerm); err != nil {
+			return nil, fmt.Errorf("failed to create upload directory: %w", err)
+		}
 
-	if len(validationErrors) > 0 {
-		return nil, apperrors.ValidationErrors(validationErrors)
+		newLogo = fmt.Sprintf(
+			"uploads/tournaments/%d%s",
+			time.Now().UnixNano(),
+			filepath.Ext(file.Filename),
+		)
+
+		if err := SaveUploadedFile(file, newLogo); err != nil {
+			return nil, fmt.Errorf("failed to save logo: %w", err)
+		}
+
+		tournament.Logo = newLogo
 	}
 
 	// Update database
 	if err := s.TournamentRepository.Update(tournament); err != nil {
-		return nil, err
+		if newLogo != "" {
+			os.Remove(newLogo)
+		}
+
+		return nil, fmt.Errorf("failed to update tournament: %w", err)
+	}
+
+	// Hapus logo lama setelah database berhasil
+	if newLogo != "" && oldLogo != "" {
+		os.Remove(oldLogo)
 	}
 
 	return tournament, nil
 }
+
+// type UpdateTournamentInput struct {
+// 	Name      *string
+// 	StartDate *string
+// 	EndDate   *string
+// 	Slug      *string
+// 	RegionID  *uint
+// }
+
+// func (s *TournamentService) UpdateTournament(
+// 	id uint,
+// 	input UpdateTournamentInput,
+// ) (*models.Tournament, error) {
+
+// 	tournament, err := s.TournamentRepository.FindByID(config.DB, id)
+// 	if err != nil {
+// 		return nil, err
+// 	}
+
+// 	// Partial update
+// 	if input.Name != nil {
+// 		tournament.Name = *input.Name
+// 	}
+
+// 	if input.StartDate != nil {
+// 		tournament.StartDate = *input.StartDate
+// 	}
+
+// 	if input.EndDate != nil {
+// 		tournament.EndDate = *input.EndDate
+// 	}
+
+// 	if input.Slug != nil {
+// 		tournament.Slug = *input.Slug
+// 	}
+
+// 	// Validasi
+// 	validationErrors := make(map[string]string)
+
+// 	startDate, startErr := time.Parse(
+// 		"2006-01-02",
+// 		tournament.StartDate,
+// 	)
+
+// 	endDate, endErr := time.Parse(
+// 		"2006-01-02",
+// 		tournament.EndDate,
+// 	)
+
+// 	if startErr != nil {
+// 		validationErrors["start_date"] =
+// 			"Start date must be in YYYY-MM-DD format"
+// 	}
+
+// 	if endErr != nil {
+// 		validationErrors["end_date"] =
+// 			"End date must be in YYYY-MM-DD format"
+// 	}
+
+// 	if startErr == nil && endErr == nil &&
+// 		endDate.Before(startDate) {
+// 		validationErrors["end_date"] =
+// 			"End date must be after or equal to start date"
+// 	}
+
+// 	if len(validationErrors) > 0 {
+// 		return nil, apperrors.ValidationErrors(validationErrors)
+// 	}
+
+// 	// Update database
+// 	if err := s.TournamentRepository.Update(tournament); err != nil {
+// 		return nil, err
+// 	}
+
+// 	return tournament, nil
+// }
 
 func (s *TournamentService) FindPhaseWithMatches(
 	tournamentSlug string,

@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import  api  from "../../../services/axios"
 import { Link } from "react-router-dom";
 import { getPaginationPages } from "../../../../utils/pagination";
+import Pagination from "../../../components/Pagination";
 export default function DashboardHeroIndex(){
     const [heroes, setHeroes] = useState<Hero[]>([]);
     const [page, setPage] = useState(1);
@@ -32,7 +33,7 @@ export default function DashboardHeroIndex(){
         const fetchHeroes = async() => {
             const page = searchParams.get("page") || "1";
             const sort = searchParams.get("sort") || "id";
-            const order = searchParams.get("order") || "desc"; 
+            const order = searchParams.get("order") || "asc"; 
             try {
                 const response = await api.get("/heroes", {
                     params: {
@@ -124,67 +125,7 @@ export default function DashboardHeroIndex(){
 
                     </tbody>
                 </table>
-                <div className="flex items-center gap-2 mt-6">
-
-                    {/* Previous */}
-                    {page !== 1 ?
-                    <Link to={`/dashboard/hero?page=${page - 1}&order=desc`}>
-                        <button
-                            className="px-3 py-2 border rounded"
-                        >
-                            Previous
-                        </button>
-                    </Link>
-                    : 
-                    <button
-                            className="px-3 py-2 border rounded opacity-50"
-                        >
-                            Previous
-                        </button>}
-
-                    {/* Page Numbers */}
-                    {pages.map((item, index) => {
-
-                        if (item === "...") {
-                            return (
-                                <span key={`dots-${index}`} className="px-2">
-                                    ...
-                                </span>
-                            );
-                        }
-
-                        return (
-                        <Link key={item} to={`/dashboard/hero?page=${item}&order=${order}`}>
-                            <button
-                                className={`px-3 py-2 border rounded ${
-                                    page === item
-                                        ? "bg-blue-600 text-white"
-                                        : "bg-white text-black"
-                                }`}
-                            >
-                                {item}
-                            </button>
-                        </Link>
-                        );
-                    })}
-
-                    {/* Next */}
-                    {page !== total_pages ?
-                    <Link to={`/dashboard/hero?page=${page + 1}&order=desc`}>
-                        <button
-                            className="px-3 py-2 border rounded"
-                        >
-                            Next
-                        </button>
-                    </Link>
-                    : 
-                    <button
-                            className="px-3 py-2 border rounded opacity-50"
-                        >
-                            Next
-                        </button>}
-
-                </div>
+                <Pagination page={page} total_pages={total_pages} pages={pages} order={order} baseUrl="/dashboard/hero"/>
             
 
         </div>

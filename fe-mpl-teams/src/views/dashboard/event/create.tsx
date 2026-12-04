@@ -1,6 +1,7 @@
 import {useEffect, useState} from "react";
 import  api  from "../../../services/axios";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 
 export default function EventCreate() {
     const [name, setName] = useState<string>("")
@@ -35,6 +36,7 @@ export default function EventCreate() {
             await api.post("/api/admin/events", data, {
                 headers: {"Content-Type" : "application/json"},}
             );
+            toast.success("Event berhasil dibuat!")
             navigate("/dashboard/event")
         } catch (error : any) {
             if (error.response && error.response.data && error.response.data.errors) {

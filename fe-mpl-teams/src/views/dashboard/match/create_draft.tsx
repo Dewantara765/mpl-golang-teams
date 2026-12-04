@@ -1,6 +1,7 @@
 import {useParams, useNavigate} from "react-router-dom";
 import { useEffect, useState } from "react";
 import api  from "../../../services/axios";
+import { toast } from "react-toastify";
 export default function CreateDraft() {
     const {id} = useParams();
     const navigate = useNavigate();
@@ -98,6 +99,7 @@ export default function CreateDraft() {
         try {
             await api.post("/api/admin/hero-drafts", data);
             setSelectedHeroes([]);
+            toast.success("Draft berhasil dibuat!");
             navigate(`/dashboard/match/${id}`);
         } catch (error : any) {
             console.error("Error creating draft:", error);

@@ -167,58 +167,124 @@ func (tc *TournamentController) CreateTournament(c *gin.Context) {
 	})
 }
 
-type UpdateTournamentInput struct {
-	Name      *string `json:"name"`
-	StartDate *string `json:"start_date"`
-	EndDate   *string `json:"end_date"`
-	Slug      *string `json:"slug"`
-}
-
 func (tc *TournamentController) UpdateTournament(c *gin.Context) {
-	// Ambil ID dari URL
-	id, err := strconv.ParseUint(c.Param("id"), 10, 32)
+	id, err := strconv.ParseUint(c.Param("id"), 10, 64)
+	if err != nil || id == 0 {
+		c.JSON(http.StatusBadRequest, gin.H{
+			"errors": apperrors.ValidationErrors{
+				"id": "Invalid tournament ID",
+			},
+		})
+		return
+	}
+
+	name := c.PostForm("name")
+	startDate := c.PostForm("start_date")
+	endDate := c.PostForm("end_date")
+	slug := c.PostForm("slug")
+	regionIDStr := c.PostForm("region_id")
+
+	regionID, err := strconv.ParseUint(regionIDStr, 10, 64)
 	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{
-			"error": "Invalid tournament ID",
-		})
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid uint for region ID"})
 		return
 	}
 
-	// Binding JSON
-	var input services.UpdateTournamentInput
-	if err := c.ShouldBindJSON(&input); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{
-			"error": "Invalid request body",
-		})
-		return
+	file, err := c.FormFile("logo")
+	if err != nil {
+		file = nil
 	}
 
-	// Panggil service
-	tournament, err := tc.TournamentService.UpdateTournament(
+	tournament, err := tc.TournamentService.Update(
 		uint(id),
-		input,
+		name,
+		startDate,
+		endDate,
+		slug,
+		uint(regionID),
+		file,
 	)
 
 	if err != nil {
-		// Sesuaikan dengan tipe error yang kamu gunakan
-		if validationErr, ok := err.(*apperrors.ValidationErrors); ok {
-			c.JSON(http.StatusUnprocessableEntity, gin.H{
-				"errors": validationErr,
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			c.JSON(http.StatusNotFound, gin.H{
+				"error": "Tournament not found",
+			})
+			return
+		}
+
+		if validationErrors, ok := err.(apperrors.ValidationErrors); ok {
+			c.JSON(http.StatusBadRequest, gin.H{
+				"errors": validationErrors,
 			})
 			return
 		}
 
 		c.JSON(http.StatusInternalServerError, gin.H{
-			"error": err.Error(),
+			"errors": map[string]string{
+				"team": "Failed to update team",
+			},
 		})
 		return
 	}
 
 	c.JSON(http.StatusOK, gin.H{
-		"message": "Tournament updated successfully",
-		"data":    tournament,
+		"data": tournament,
 	})
 }
+
+// type UpdateTournamentInput struct {
+// 	Name      *string `json:"name"`
+// 	StartDate *string `json:"start_date"`
+// 	EndDate   *string `json:"end_date"`
+// 	Slug      *string `json:"slug"`
+// }
+
+// func (tc *TournamentController) UpdateTournament(c *gin.Context) {
+// 	// Ambil ID dari URL
+// 	id, err := strconv.ParseUint(c.Param("id"), 10, 32)
+// 	if err != nil {
+// 		c.JSON(http.StatusBadRequest, gin.H{
+// 			"error": "Invalid tournament ID",
+// 		})
+// 		return
+// 	}
+
+// 	// Binding JSON
+// 	var input services.UpdateTournamentInput
+// 	if err := c.ShouldBindJSON(&input); err != nil {
+// 		c.JSON(http.StatusBadRequest, gin.H{
+// 			"error": "Invalid request body",
+// 		})
+// 		return
+// 	}
+
+// 	// Panggil service
+// 	tournament, err := tc.TournamentService.UpdateTournament(
+// 		uint(id),
+// 		input,
+// 	)
+
+// 	if err != nil {
+// 		// Sesuaikan dengan tipe error yang kamu gunakan
+// 		if validationErr, ok := err.(*apperrors.ValidationErrors); ok {
+// 			c.JSON(http.StatusUnprocessableEntity, gin.H{
+// 				"errors": validationErr,
+// 			})
+// 			return
+// 		}
+
+// 		c.JSON(http.StatusInternalServerError, gin.H{
+// 			"error": err.Error(),
+// 		})
+// 		return
+// 	}
+
+// 	c.JSON(http.StatusOK, gin.H{
+// 		"message": "Tournament updated successfully",
+// 		"data":    tournament,
+// 	})
+// }
 
 func DeleteTournament(c *gin.Context) {
 	id := c.Param("id")

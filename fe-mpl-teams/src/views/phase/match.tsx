@@ -17,8 +17,6 @@ export default function PhaseMatches(){
     const [showBans, setShowBans] = useState<Record<number, boolean>>({});
 
     
-
-    
     interface Phase {
         id: number,
         name: string,
@@ -97,7 +95,7 @@ export default function PhaseMatches(){
 
                 setPhase({ ...phaseData, events: eventsData });   
 
-                
+                document.title = `Phase Matches - ${phaseData.name} - ${phaseData.tournament.name}`;
             } catch (error) {
                 console.error(error);
             } finally {
