@@ -3,6 +3,7 @@ import api from '../../services/axios.ts'
 import {Link, useParams} from 'react-router-dom'
 
 export default function MatchIndex() {
+    const apiUrl = import.meta.env.VITE_API_URL
     const [tournament, setTournament] = useState<Tournament | null>(null);
     const { slug } = useParams<{ slug: string }>();
     const [loading, setLoading] = useState<boolean>(false);
@@ -194,7 +195,7 @@ const getHeadToHead = (
                                     <td className="border border-gray-300 px-1 py-2">{index + 1}</td>
                                     <td className="border border-gray-300 px-1 py-2">
                                         <div className="flex gap-2">
-                                            <img src={`http://localhost:8080/${standing.team.logo}`} alt={standing.team.name} 
+                                            <img src={`${apiUrl}/${standing.team.logo}`} alt={standing.team.name} 
                                                 className="w-8 h-8 lg:w-10 lg:h-10 object-contain"/>
                                             <div>{standing.team.name}</div>
                                         </div>

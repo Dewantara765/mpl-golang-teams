@@ -5,6 +5,7 @@ import { formatDate } from "../../../../utils/formatDate"
 import { formatTime } from "../../../../utils/formatTime"
 import { convertDuration } from "../../../../utils/duration"
 export default function DashboardMatchShow(){
+    const apiUrl = import.meta.env.VITE_API_URL
     const {id} = useParams()
     const [match, setMatch] = useState<Match | null>(null);
     const [date, setDate] = useState<string>("");
@@ -89,11 +90,6 @@ export default function DashboardMatchShow(){
             try {
                 const response = await api.get(`matches/${id}`)
                 const matchData = response.data.data;
-                console.log("Requested ID:", id);
-                console.log("Fetched Match ID:", matchData.id);
-                console.log("Fetched Games:", matchData.games);
-                console.log("Match ID from URL:", id);
-                console.log("Games state:", games);
 
                 setMatch(matchData);
                 setDate(formatDate(matchData.date));
@@ -159,9 +155,9 @@ export default function DashboardMatchShow(){
                         <th className="table-cell">Hasil pertandingan</th>
                         <td className="table-cell">
                             <div className="flex gap-2">
-                                <img src={`http://localhost:8080/${match?.home_team.logo}`} alt={!match?.home_team.name ? 'Home Team' : match?.home_team.name} className="w-10 object-contain"/>
+                                <img src={`${apiUrl}/${match?.home_team.logo}`} alt={!match?.home_team.name ? 'Home Team' : match?.home_team.name} className="w-10 object-contain"/>
                                 <div>{!match.home_team.name ? 'Home Team' : match.home_team.name} <b>{match?.home_score}</b>-<b>{match?.away_score}</b> {!match.away_team.name ? 'Away Team' : match?.away_team.name} </div>
-                                <img src={`http://localhost:8080/${match?.away_team.logo}`} alt={!match?.away_team.name ? 'Away Team' : match?.away_team.name} className="w-10 object-contain"/>
+                                <img src={`${apiUrl}/${match?.away_team.logo}`} alt={!match?.away_team.name ? 'Away Team' : match?.away_team.name} className="w-10 object-contain"/>
                             </div>
                             <div className="text-center">
                                 (BO{match?.best_of})
@@ -266,7 +262,7 @@ export default function DashboardMatchShow(){
                         {sortedBans.map(draft => (
                             <div key={draft.id}>
                                 <img
-                                    src={`http://localhost:8080/${draft.hero.logo}`}
+                                    src={`${apiUrl}/${draft.hero.logo}`}
                                     alt={draft.hero.name}
                                     className="w-16 h-16 object-cover rounded grayscale"
                                 />
@@ -290,7 +286,7 @@ export default function DashboardMatchShow(){
                         {sortedPicks.map(draft => (
                             <div key={draft.id}>
                                 <img
-                                    src={`http://localhost:8080/${draft.hero.logo}`}
+                                    src={`${apiUrl}/${draft.hero.logo}`}
                                     alt={draft.hero.name}
                                     className="w-16 h-16 object-cover rounded"
                                 />

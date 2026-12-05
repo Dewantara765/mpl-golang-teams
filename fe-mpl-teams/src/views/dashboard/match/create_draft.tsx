@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import api  from "../../../services/axios";
 import { toast } from "react-toastify";
 export default function CreateDraft() {
+    const apiUrl = import.meta.env.VITE_API_URL
     const {id} = useParams();
     const navigate = useNavigate();
     const {game_id} = useParams();
@@ -163,7 +164,7 @@ export default function CreateDraft() {
                                         : ""}
                                 `}
                             >
-                                <img src={`http://localhost:8080/${hero.logo}`} alt={hero.name} className="w-full h-full object-cover" />
+                                <img src={`${apiUrl}/${hero.logo}`} alt={hero.name} className="w-full h-full object-cover" />
                             </button>
                         ))}
                     </div>

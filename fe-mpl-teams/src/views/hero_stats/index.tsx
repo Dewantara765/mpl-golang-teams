@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { useParams } from "react-router-dom"
 import api from "../../services/axios"
 export default function HeroStats(){
+    const apiUrl = import.meta.env.VITE_API_URL
     const {slug} = useParams()
     const [statistics, setStatistics] = useState<HeroStats[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
@@ -113,7 +114,7 @@ export default function HeroStats(){
                                 <td className="border border-gray-300 px-4 py-2">{index + 1}</td>
                                 <td className="border border-gray-300 px-4 py-2">
                                     <div className="flex gap-2">
-                                    <img src={`http://localhost:8080/${statistic.hero.logo}`} alt={`${statistic.hero.name} logo`} className="w-10 object-cover" />
+                                    <img src={`${apiUrl}/${statistic.hero.logo}`} alt={`${statistic.hero.name} logo`} className="w-10 object-cover" />
                                     <div>{statistic.hero.name}</div>
                                     </div></td>
                                 <td className="border border-gray-300 px-4 py-2">{statistic.picks}</td>

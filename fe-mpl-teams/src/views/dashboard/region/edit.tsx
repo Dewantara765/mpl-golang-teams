@@ -1,7 +1,9 @@
 import api from "../../../services/axios"
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
+import { toast } from "react-toastify"
 export default function RegionEdit() {
+    const apiUrl = import.meta.env.VITE_API_URL
     const { id } = useParams()
     const [name, setName] = useState<string>("")
     const [code, setCode] = useState<string>("")
@@ -26,8 +28,7 @@ export default function RegionEdit() {
                 const regionData = response.data.data
                 setName(regionData.name)
                 setCode(regionData.code)
-                setLogo(`http://localhost:8080/${regionData.logo}`)
-                setPreview(`http://localhost:8080/${regionData.logo}`)
+                setPreview(`${apiUrl}/${regionData.logo}`)
                 
             } catch (error : any) {
                 if (error.response && error.response.data && error.response.data.errors) {

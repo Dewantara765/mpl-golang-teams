@@ -20,6 +20,7 @@ interface Props {
 }
 
 export default function UserDropdown({ user }: Props) {
+    const apiUrl = import.meta.env.VITE_API_URL
     const [isOpen, setIsOpen] = useState(false)
     const dropdownRef = useRef<HTMLDivElement>(null)
     const navigate = useNavigate()
@@ -58,7 +59,7 @@ export default function UserDropdown({ user }: Props) {
                 className="flex items-center gap-2"
             >
                 <img
-                    src={user.avatar || "/avatars/default.jpg"}
+                    src={user.avatar ? `${apiUrl}/${user.avatar}` : "/avatars/default.jpg"}
                     alt="Avatar"
                     className="w-9 h-9 rounded-full object-cover"
                 />

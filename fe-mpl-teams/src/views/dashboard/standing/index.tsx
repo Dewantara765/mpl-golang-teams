@@ -2,6 +2,7 @@ import  api  from "../../../services/axios"
 import { useEffect, useState, useMemo } from "react"
 
 export default function DashboardStandingIndex(){
+    const apiUrl = import.meta.env.VITE_API_URL
     const [standings, setStandings] = useState<Standing[]>([])
     const [tournaments, setTournaments] = useState<Tournament[]>([])
     const [selectedTournament, setSelectedTournament] = useState("1");
@@ -115,7 +116,7 @@ export default function DashboardStandingIndex(){
                                 <td className="border border-gray-300 px-4 py-2">{index + 1}</td>
                                 <td className="border border-gray-300 px-4 py-2">
                                     <div className="flex gap-2">
-                                        <img src={`http://localhost:8080/${standing.team.logo}`} alt={standing.team.name} 
+                                        <img src={`${apiUrl}/${standing.team.logo}`} alt={standing.team.name} 
                                             className="w-10 h-10 object-contain"/>
                                         <div>{standing.team.name}</div>
                                     </div>

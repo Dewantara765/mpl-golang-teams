@@ -29,6 +29,7 @@ interface FavouriteProps {
 }
 
 const FavouriteComponent = ({ teams, tournaments , onRemoveTeam, onRemoveTournament }: FavouriteProps) => {
+    const apiUrl = import.meta.env.VITE_API_URL
     const [activeTab, setActiveTab] = useState("teams");
 
     const tabs = [
@@ -89,7 +90,7 @@ const FavouriteComponent = ({ teams, tournaments , onRemoveTeam, onRemoveTournam
                         >
                             <div className="flex items-center gap-4">
                                 <img
-                                    src={`http://localhost:8080/${logo}`}
+                                    src={`${apiUrl}/${logo}`}
                                     alt={name}
                                     className="w-12 h-12 object-contain"
                                 />

@@ -24,11 +24,11 @@ export default function DashboardTournamentIndex(){
     },[])
 
     const handleDelete = async(id: number) => {
-         if (window.confirm("Are you sure you want to delete this team?")) {
+        if (window.confirm("Are you sure you want to delete this team?")) {
             try {
                 await api.delete(`/api/admin/tournaments/${id}`)
                 setTournaments(tournaments.filter((tournament: any) => tournament.id !== id) || null)
-            } catch (error) {
+            } catch (error : any) {
                 console.error("Error deleting team:", error)
                 alert(error.response?.data?.message ?? "Failed to delete tournament.")
             }
@@ -37,7 +37,8 @@ export default function DashboardTournamentIndex(){
 
     return (
         <div className='p-4'>
-            <Link to="/dashboard/tournament/create" className='bg-blue-500 p-2 text-white rounded'>Add Team</Link>
+            <div className='font-semibold text-2xl m-2'>Tournament Index</div>
+            <Link to="/dashboard/tournament/create" className='bg-blue-500 p-2 m-2 text-white rounded'>Add Tournament</Link>
                 <table className="table-auto border-collapse border border-gray-300 mt-4 p-2">
                     <thead>
                         <tr>

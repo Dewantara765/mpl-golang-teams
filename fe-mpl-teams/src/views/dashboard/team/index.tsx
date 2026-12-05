@@ -5,6 +5,7 @@ import { getPaginationPages } from "../../../../utils/pagination";
 import Pagination from "../../../components/Pagination";
 
 export default function Team() {
+    const apiUrl =  import.meta.env.VITE_API_URL
     const [teams, setTeams] = useState<[]>([])
     const [totalPage, setTotalPage] = useState(0);
     const [page, setPage] = useState(1);
@@ -94,7 +95,7 @@ export default function Team() {
                                 <td className="border border-gray-300 px-4 py-2">{team.short_name}</td>
                                 <td className="border border-gray-300 px-4 py-2">
                                     {team.logo && (
-                                        <img src={`http://localhost:8080/${team.logo}`} alt={`${team.name} logo`} className="w-12 object-cover" />
+                                        <img src={`${apiUrl}/${team.logo}`} alt={`${team.name} logo`} className="w-12 object-cover" />
                                     )}
                                 </td>
                                 <td className="border border-gray-300 px-4 py-2">{team.region.name}</td>

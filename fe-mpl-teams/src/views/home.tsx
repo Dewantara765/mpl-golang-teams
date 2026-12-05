@@ -10,6 +10,7 @@ export default function Home() {
         short_name: string
         logo: string
     }
+    const apiUrl = import.meta.env.VITE_API_URL
     const [teams, setTeams] = useState<Team[]>([])
     const [totalPage, setTotalPage] = useState(0);
     const [page, setPage] = useState(1);
@@ -57,26 +58,25 @@ export default function Home() {
 
     return (
     <div className="md:flex flex-col p-4">
-                  <div className="flex">
+                <div className="flex">
                     <label htmlFor="name" className="mx-4">Search</label>
                     <input value={search} type="text" id="name" className="mt-1 block w-50 input-field" 
                     placeholder="Search team..."
                     onChange={(e) => setSearch(e.target.value)} />
                 </div>
 
-      <div className="flex flex-wrap justify-center">
-      {teams.map((team) => (
+    <div className="flex flex-wrap justify-center">
+        {teams.map((team) => (
         <div key={team.id} className="w-full md:w-1/6 mx-4 my-4 flex flex-col text-blue-500 items-center border border-gray-300 rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300">
-          <img src={`http://localhost:8080/${team.logo}`} alt={team.name} />
-          <h2 className="text-lg font-bold justify-center">{team.short_name}</h2>
+            <img src={`${apiUrl}/${team.logo}`} alt={team.name} />
+            <h2 className="text-lg font-bold justify-center">{team.short_name}</h2>
         </div>
-      ))}
-      </div>
-      <Pagination page={page} total_pages={totalPage} pages={pages} order={order} baseUrl="/"/>
-      
+    ))}
+    </div>
+    <Pagination page={page} total_pages={totalPage} pages={pages} order={order} baseUrl="/"/>
     </div>
     
     
-  )
-  
+)
+
 }

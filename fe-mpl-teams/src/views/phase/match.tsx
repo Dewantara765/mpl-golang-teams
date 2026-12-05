@@ -6,6 +6,7 @@ import {formatDate} from "../../../utils/formatDate";
 import {formatTime} from "../../../utils/formatTime";
 
 export default function PhaseMatches(){
+    const apiUrl = import.meta.env.VITE_API_URL
     const { slug, phaseSlug } = useParams<{
         slug: string;
         phaseSlug: string;
@@ -128,7 +129,7 @@ export default function PhaseMatches(){
                                 <tr key={match.id} onClick={() => setSelectedMatch(match)}>
                                     <td className={`table-cell ${match.home_score > match.away_score ? "font-bold bg-green-200" : ""}`}>
                                         <div className="flex gap-2">
-                                            <img src={`http://localhost:8080/${match.home_team.logo}`} alt={match.home_team.name}
+                                            <img src={`${apiUrl}/${match.home_team.logo}`} alt={match.home_team.name}
                                             className="w-7 h-7 object-contain"/>
                                             <div>{match.home_team.short_name}</div>
                                         </div></td>
@@ -137,7 +138,7 @@ export default function PhaseMatches(){
                                     <td className={`table-cell ${match.home_score < match.away_score ? "font-bold bg-green-200" : ""}`}>
                                         <div className="flex gap-2">
                                             <div>{match.away_team.short_name}</div>
-                                            <img src={`http://localhost:8080/${match.away_team.logo}`} alt={match.away_team.short_name}
+                                            <img src={`${apiUrl}/${match.away_team.logo}`} alt={match.away_team.short_name}
                                             className="w-7 h-7 object-contain"/>
                                         </div>
                                         
@@ -252,7 +253,7 @@ export default function PhaseMatches(){
                                                         {sortedHomePicks.map((draft : any) => (
                                                             <img
                                                                 key={draft.id}
-                                                                src={`http://localhost:8080/${draft.hero.logo}`}
+                                                                src={`${apiUrl}/${draft.hero.logo}`}
                                                                 alt={draft.hero.name}
                                                                 title={draft.hero.name}
                                                                 className={`h-9 w-9 rounded ${game?.first_pick_team_id === selectedMatch.home_team.id ? 'ring-2 ring-blue-500' : 'ring-2 ring-red-500'}`}
@@ -288,7 +289,7 @@ export default function PhaseMatches(){
                                                         {sortedAwayPicks.map((draft : any) => (
                                                             <img
                                                                 key={draft.id}
-                                                                src={`http://localhost:8080/${draft.hero.logo}`}
+                                                                src={`${apiUrl}/${draft.hero.logo}`}
                                                                 alt={draft.hero.name}
                                                                 title={draft.hero.name}
                                                                 className={`h-9 w-9 rounded ${game?.first_pick_team_id === selectedMatch.away_team.id ? 'ring-2 ring-blue-500' : 'ring-2 ring-red-500'}`}
@@ -328,7 +329,7 @@ export default function PhaseMatches(){
                                                                 {sortedHomeBans.map((draft: any) => (
                                                                     <img
                                                                         key={draft.id}
-                                                                        src={`http://localhost:8080/${draft.hero.logo}`}
+                                                                        src={`${apiUrl}/${draft.hero.logo}`}
                                                                         alt={draft.hero.name}
                                                                         title={draft.hero.name}
                                                                         className={`h-9 w-9 rounded grayscale ${
@@ -345,7 +346,7 @@ export default function PhaseMatches(){
                                                                 {sortedAwayBans.map((draft: any) => (
                                                                     <img
                                                                         key={draft.id}
-                                                                        src={`http://localhost:8080/${draft.hero.logo}`}
+                                                                        src={`${apiUrl}/${draft.hero.logo}`}
                                                                         alt={draft.hero.name}
                                                                         title={draft.hero.name}
                                                                         className={`h-9 w-9 rounded grayscale ${

@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react'
 import {useParams, useNavigate} from 'react-router-dom'
 import  api  from '../../../services/axios'
 export default function TournamentEdit(){
+    const apiUrl = import.meta.env.VITE_API_URL
     const {id} = useParams()
     const navigate = useNavigate()
     const [tournament, setTournament] = useState<[] | null>(null)
@@ -38,7 +39,7 @@ export default function TournamentEdit(){
                 setStartDate(response.data.data.start_date)
                 setEndDate(response.data.data.end_date)
                 setRegionId(response.data.data.region_id)
-                setPreview(`http://localhost:8080/${response.data.data.logo}`)
+                setPreview(`${apiUrl}/${response.data.data.logo}`)
             }catch (error) {
                 console.error('Error fetching tournaments:', error);
             }
@@ -49,8 +50,6 @@ export default function TournamentEdit(){
             try {
                 const response = await api.get("/regions")
                 setRegions(response.data.data)
-                
-                setLogo(`http://localhost:8080/${response.data.data.logo}`)
             } catch (error : any) {
                 console.error("Error fetching regions:", error)
             }

@@ -3,6 +3,7 @@ import api from "../../services/axios"
 import { getPaginationPages } from "../../../utils/pagination";
 import { Link, useSearchParams } from "react-router-dom";
 export default function HeroIndex(){
+    const apiUrl = import.meta.env.VITE_API_URL
     const [heroes, setHeroes] = useState<Hero[]>([]);
     const [page, setPage] = useState(1);
     const [sort, setSort] = useState<string>("id");
@@ -48,7 +49,7 @@ export default function HeroIndex(){
             <div className="flex gap-3">
                 {heroes.map((hero) => (
                     <div key={hero.id} className="w-full md:w-1/8 mx-4 my-4 flex flex-col items-center border border-gray-300 rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300">
-                        <img src={`http://localhost:8080/${hero.logo}`} alt={hero.name} />
+                        <img src={`${apiUrl}/${hero.logo}`} alt={hero.name} />
                         <h2 className="text-lg font-bold justify-center">{hero.name}</h2>
                     </div>
                 )

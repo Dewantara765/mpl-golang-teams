@@ -5,6 +5,7 @@ import api from "../../../services/axios"
 export default function TeamEdit() {
     const { id } = useParams()
     const navigate = useNavigate()
+    const apiUrl = import.meta.env.VITE_API_URL
     const [team, setTeam] = useState<[] | null>(null)
     const [name, setName] = useState<string>("")
     const [short_name, setShortName] = useState<string>("")
@@ -36,8 +37,8 @@ export default function TeamEdit() {
                 setTeam(response.data.data)
                 setName(response.data.data.name)
                 setShortName(response.data.data.short_name)
-                setLogo(`http://localhost:8080/${response.data.data.logo}`)
-                setPreview(`http://localhost:8080/${response.data.data.logo}`)
+                setLogo(`${apiUrl}/${response.data.data.logo}`)
+                setPreview(`${apiUrl}/${response.data.data.logo}`)
                 setRegionId(response.data.data.region_id)
             } catch (error : any) {
                 if (error.response && error.response.data && error.response.data.errors) {

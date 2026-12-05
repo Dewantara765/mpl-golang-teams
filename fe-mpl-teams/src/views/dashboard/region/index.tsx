@@ -2,6 +2,7 @@ import api from "../../../services/axios"
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 export default function RegionIndex() {
+    const apiUrl = import.meta.env.VITE_API_URL
     const [regions, setRegions] = useState<Region[]>([])
 
 
@@ -51,7 +52,7 @@ export default function RegionIndex() {
                                 <td className="border border-gray-300 px-4 py-2">{region.code}</td>
                                 <td className="border border-gray-300 px-4 py-2">
                                     {region.logo && (
-                                        <img src={`http://localhost:8080/${region.logo}`} alt={`${region.name} logo`} className="w-12 object-cover" />
+                                        <img src={`${apiUrl}/${region.logo}`} alt={`${region.name} logo`} className="w-12 object-cover" />
                                     )}
                                 </td>
                                 <td className="border border-gray-300 px-4 py-2">
