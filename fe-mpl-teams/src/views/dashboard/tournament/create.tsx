@@ -9,12 +9,22 @@ export default function TournamentCreate() {
     const [end_date, setEndDate]= useState<string>("")
     const [regions, setRegions] = useState<Region[]>([])
     const [region_id, setRegionId] = useState<number>(0);
+    const [logo, setLogo] = useState<File | null>(null)
+    const [preview, setPreview] = useState<string | null>(null)
     const [errors, setErrors] = useState<{name?: string, slug?: string, start_date?: string, end_date?: string}>({})
     const navigate = useNavigate()
 
     interface Region {
         id : number,
         name: string,
+    }
+
+    const handleLogoChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0] 
+        if (file) {
+            setLogo(file)
+            setPreview(URL.createObjectURL(file))
+        }
     }
 
     useEffect(() => {
@@ -33,11 +43,18 @@ export default function TournamentCreate() {
     
     const handleSubmit = async(event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault()
-        const data = {name, slug, start_date, end_date, region_id}
+        const formData = new FormData()
+        formData.append("name", name)
+        formData.append("slug", slug)
+        formData.append("start_date", start_date)
+        formData.append("end_date", end_date)
+        formData.append("region_id", region_id?.toString() || "")
+        if (logo) {
+            formData.append("logo", logo)
+        }
         try {
-            await api.post("/api/admin/tournaments", data, 
-                {headers: {"Content-Type" : "application/json"},}
-
+            await api.post("/api/admin/tournaments", formData, 
+                {headers: {"Content-Type" : "multipart/form-data"},}
             );
             navigate("/dashboard/tournament")
         } catch (error : any) {
@@ -88,6 +105,16 @@ export default function TournamentCreate() {
                     
                     </select>
                 </div>
+                <div className="flex gap-2 items-center">
+                    <label htmlFor="logo" className="block input-label">Logo</label>
+                    <input type="file" id="logo" className="mt-1 block w-50 input-field" accept="image/*"
+                    onChange={handleLogoChange} />
+                </div>
+                {preview && (
+                    <div className="flex">
+                        <img src={preview} alt="Preview" className="max-h-32 max-w-32 object-contain" />
+                    </div>
+                )}
                 
                 
                 <button type="submit" className="mt-4 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Add Tournament</button>

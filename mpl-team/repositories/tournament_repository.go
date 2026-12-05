@@ -1,6 +1,7 @@
 package repositories
 
 import (
+	"mpl-team/config"
 	"mpl-team/models"
 
 	"gorm.io/gorm"
@@ -113,4 +114,40 @@ func (r *TournamentRepository) FindPhaseWithMatches(
 	}
 
 	return &phase, nil
+}
+
+func (r *TournamentRepository) ExistsByName(
+	name string,
+	excludeID uint,
+) (bool, error) {
+	var count int64
+
+	query := config.DB.Model(&models.Tournament{}).
+		Where("name = ?", name)
+
+	if excludeID != 0 {
+		query = query.Where("id != ?", excludeID)
+	}
+
+	err := query.Count(&count).Error
+
+	return count > 0, err
+}
+
+func (r *TournamentRepository) ExistsBySlug(
+	slug string,
+	excludeID uint,
+) (bool, error) {
+	var count int64
+
+	query := config.DB.Model(&models.Tournament{}).
+		Where("slug = ?", slug)
+
+	if excludeID != 0 {
+		query = query.Where("id != ?", excludeID)
+	}
+
+	err := query.Count(&count).Error
+
+	return count > 0, err
 }

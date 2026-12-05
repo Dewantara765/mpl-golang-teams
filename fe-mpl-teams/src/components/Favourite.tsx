@@ -4,14 +4,21 @@ import { useState } from "react";
 interface TeamFavourite {
     id: number;
     team_id: number;
-    name: string;
-    logo: string;
+    team: {
+        id: number;
+        name: string;
+        logo: string;
+    };
 }
 
 interface TournamentFavourite {
     id: number;
     tournament_id: number;
-    name: string;
+    tournament: {
+        id: number;
+        name: string;
+        logo: string;
+    };
 }
 
 interface FavouriteProps {

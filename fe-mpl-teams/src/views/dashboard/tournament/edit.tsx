@@ -5,6 +5,8 @@ export default function TournamentEdit(){
     const {id} = useParams()
     const navigate = useNavigate()
     const [tournament, setTournament] = useState<[] | null>(null)
+    const [preview, setPreview] = useState<string | null>(null)
+    const [logo, setLogo] = useState<File | null>(null)
     const [regions, setRegions] = useState<Region[]>([]);
     const [region_id, setRegionId] = useState<number>(0);
     const [name, setName]= useState<string>("")
@@ -17,6 +19,13 @@ export default function TournamentEdit(){
         name: string,
     }
 
+    const handleLogoChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0] 
+        if (file) {
+            setLogo(file)
+            setPreview(URL.createObjectURL(file))
+        }
+    }
 
     useEffect(() => {
         document.title = "Tournament Edit"
@@ -29,6 +38,7 @@ export default function TournamentEdit(){
                 setStartDate(response.data.data.start_date)
                 setEndDate(response.data.data.end_date)
                 setRegionId(response.data.data.region_id)
+                setPreview(`http://localhost:8080/${response.data.data.logo}`)
             }catch (error) {
                 console.error('Error fetching tournaments:', error);
             }
@@ -39,6 +49,8 @@ export default function TournamentEdit(){
             try {
                 const response = await api.get("/regions")
                 setRegions(response.data.data)
+                
+                setLogo(`http://localhost:8080/${response.data.data.logo}`)
             } catch (error : any) {
                 console.error("Error fetching regions:", error)
             }
@@ -49,10 +61,18 @@ export default function TournamentEdit(){
 
     const handleSubmit = async(event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault()
-        const data = {name, slug, start_date, end_date}
+        const formData = new FormData()
+        formData.append("name", name)
+        formData.append("slug", slug)
+        formData.append("start_date", start_date)
+        formData.append("end_date", end_date)
+        formData.append("region_id", region_id?.toString() || "")
+        if (logo) {
+            formData.append("logo", logo)
+        }
         try {
-            await api.put(`/api/admin/tournaments/${id}`, data, 
-                {headers: {"Content-Type" : "application/json"},}
+            await api.put(`/api/admin/tournaments/${id}`, formData, 
+                {headers: {"Content-Type" : "multipart/form-data"},}
             );
             navigate("/dashboard/tournament")
         }catch (error) {
@@ -95,6 +115,16 @@ export default function TournamentEdit(){
                     
                     </select>
                 </div>
+                <div className="flex gap-2 items-center">
+                    <label htmlFor="logo" className="block input-label">Logo</label>
+                    <input type="file" id="logo" className="mt-1 block w-50 input-field" accept="image/*"
+                    onChange={handleLogoChange} />
+                </div>
+                {preview && (
+                    <div className="flex">
+                        <img src={preview} alt="Preview" className="max-h-32 max-w-32 object-contain" />
+                    </div>
+                )}
                 
                 <button type="submit" className="mt-4 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600">Update Tournament</button>
             </form>

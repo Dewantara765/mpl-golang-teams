@@ -12,7 +12,6 @@ import (
 	"gorm.io/gorm"
 
 	"github.com/gin-gonic/gin"
-	"github.com/go-playground/validator/v10"
 )
 
 type TournamentController struct {
@@ -102,66 +101,114 @@ func FindTournamentByID(c *gin.Context) {
 }
 
 // POST /tournaments
+// func (tc *TournamentController) CreateTournament(c *gin.Context) {
+// 	var input struct {
+// 		Name      string `json:"name" binding:"required"`
+// 		StartDate string `json:"start_date" binding:"required"`
+// 		EndDate   string `json:"end_date" binding:"required"`
+// 		Slug      string `json:"slug" binding:"required"`
+// 		RegionID  uint   `json:"region_id" binding:"required"`
+// 	}
+
+// 	if err := c.ShouldBindJSON(&input); err != nil {
+// 		errors := make(map[string]string)
+
+// 		if validationErrors, ok := err.(validator.ValidationErrors); ok {
+// 			for _, fieldErr := range validationErrors {
+// 				switch fieldErr.Field() {
+// 				case "Name":
+// 					errors["name"] = "Name wajib diisi"
+// 				case "StartDate":
+// 					errors["start_date"] = "Start date wajib diisi"
+// 				case "EndDate":
+// 					errors["end_date"] = "End date wajib diisi"
+// 				case "Slug":
+// 					errors["slug"] = "Slug wajib diisi"
+// 				case "RegionID":
+// 					errors["region_id"] = "Region wajib diisi"
+// 				}
+// 			}
+// 		} else {
+// 			errors["general"] = "Invalid request data"
+// 		}
+
+// 		c.JSON(http.StatusBadRequest, gin.H{
+// 			"errors": errors,
+// 		})
+// 		return
+// 	}
+
+// 	tournamentInput := services.CreateTournamentInput{
+// 		Name:      input.Name,
+// 		StartDate: input.StartDate,
+// 		EndDate:   input.EndDate,
+// 		Slug:      input.Slug,
+// 		RegionID:  input.RegionID,
+// 	}
+
+// 	// Call service
+// 	tournament, err := tc.TournamentService.Create(tournamentInput)
+// 	if err != nil {
+// 		if validationErr, ok := err.(apperrors.ValidationErrors); ok {
+// 			c.JSON(http.StatusBadRequest, gin.H{
+// 				"errors": validationErr,
+// 			})
+// 			return
+// 		}
+
+// 		c.JSON(http.StatusInternalServerError, gin.H{
+// 			"message": "Failed to create tournament",
+// 		})
+// 		return
+// 	}
+// 	c.JSON(http.StatusCreated, gin.H{
+// 		"data": tournament,
+// 	})
+// }
+
 func (tc *TournamentController) CreateTournament(c *gin.Context) {
-	var input struct {
-		Name      string `json:"name" binding:"required"`
-		StartDate string `json:"start_date" binding:"required"`
-		EndDate   string `json:"end_date" binding:"required"`
-		Slug      string `json:"slug" binding:"required"`
-		RegionID  uint   `json:"region_id" binding:"required"`
-	}
+	name := c.PostForm("name")
+	startDate := c.PostForm("start_date")
+	endDate := c.PostForm("end_date")
+	slug := c.PostForm("slug")
+	regionIDStr := c.PostForm("region_id")
 
-	if err := c.ShouldBindJSON(&input); err != nil {
-		errors := make(map[string]string)
-
-		if validationErrors, ok := err.(validator.ValidationErrors); ok {
-			for _, fieldErr := range validationErrors {
-				switch fieldErr.Field() {
-				case "Name":
-					errors["name"] = "Name wajib diisi"
-				case "StartDate":
-					errors["start_date"] = "Start date wajib diisi"
-				case "EndDate":
-					errors["end_date"] = "End date wajib diisi"
-				case "Slug":
-					errors["slug"] = "Slug wajib diisi"
-				case "RegionID":
-					errors["region_id"] = "Region wajib diisi"
-				}
-			}
-		} else {
-			errors["general"] = "Invalid request data"
-		}
-
-		c.JSON(http.StatusBadRequest, gin.H{
-			"errors": errors,
-		})
+	regionID, err := strconv.ParseUint(regionIDStr, 10, 64)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid uint for region ID"})
 		return
 	}
 
-	tournamentInput := services.CreateTournamentInput{
-		Name:      input.Name,
-		StartDate: input.StartDate,
-		EndDate:   input.EndDate,
-		Slug:      input.Slug,
-		RegionID:  input.RegionID,
+	file, err := c.FormFile("logo")
+	if err != nil {
+		file = nil
 	}
 
-	// Call service
-	tournament, err := tc.TournamentService.Create(tournamentInput)
+	tournament, err := tc.TournamentService.Create(
+		name,
+		startDate,
+		endDate,
+		slug,
+		uint(regionID),
+		file,
+	)
+
 	if err != nil {
-		if validationErr, ok := err.(apperrors.ValidationErrors); ok {
+		if validationErrors, ok := err.(apperrors.ValidationErrors); ok {
 			c.JSON(http.StatusBadRequest, gin.H{
-				"errors": validationErr,
+				"errors": validationErrors,
 			})
 			return
 		}
 
 		c.JSON(http.StatusInternalServerError, gin.H{
-			"message": "Failed to create tournament",
+			"errors": map[string]string{
+				"tournament": err.Error(),
+			},
 		})
 		return
 	}
+
 	c.JSON(http.StatusCreated, gin.H{
 		"data": tournament,
 	})
@@ -222,7 +269,7 @@ func (tc *TournamentController) UpdateTournament(c *gin.Context) {
 
 		c.JSON(http.StatusInternalServerError, gin.H{
 			"errors": map[string]string{
-				"team": "Failed to update team",
+				"tournament": "Failed to update tournament",
 			},
 		})
 		return
